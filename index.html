@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Éléphant Rouge — Restaurant Marocain, Européen & Thaïlandais à Luxembourg</title>
+    <meta
+      name="description"
+      content="Éléphant Rouge — Café Restaurant au 2a Rue Kalchesbruck, L-1852 Luxembourg. Cuisine Halal marocaine, européenne et thaïlandaise, buffet à volonté le midi, take-away avant 11h00, soirées orientales & privatisation."
+    />
+    <meta name="theme-color" content="#0e0b0a" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Favicons derived from the official Éléphant Rouge logo -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="restaurant.restaurant" />
+    <meta property="og:locale" content="fr_LU" />
+    <meta property="og:locale:alternate" content="en_GB" />
+    <meta property="og:site_name" content="Éléphant Rouge Luxembourg" />
+    <meta
+      property="og:title"
+      content="Éléphant Rouge — Cuisine Marocaine, Européenne & Thaïlandaise à Luxembourg"
+    />
+    <meta
+      property="og:description"
+      content="Buffet à volonté thaïlandais & européen le midi, spécialités marocaines Halal, take-away avant 11h00, cocktails et soirées orientales vendredi & samedi."
+    />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Éléphant Rouge — Restaurant Marocain, Européen & Thaï à Luxembourg"
+    />
+    <meta
+      name="twitter:description"
+      content="2a Rue Kalchesbruck, L-1852 Luxembourg · Cuisine Halal, buffet midi, take-away avant 11h00 et soirées orientales du week-end."
+    />
+    <meta name="twitter:image" content="/og-image.jpg" />
+
+    <!-- Restaurant Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "name": "Éléphant Rouge — Café Restaurant",
+        "description": "Café-Restaurant à Luxembourg proposant une cuisine Halal marocaine, européenne et thaïlandaise, buffet à volonté le midi, plats à emporter, cocktails, soirées orientales et privatisation.",
+        "servesCuisine": ["Moroccan", "European", "Thai", "Halal"],
+        "priceRange": "€€",
+        "telephone": "+352 24 52 77 12",
+        "email": "info@elephantrouge.lu",
+        "image": "/og-image.jpg",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "2a, Rue Kalchesbruck",
+          "postalCode": "L-1852",
+          "addressLocality": "Luxembourg",
+          "addressCountry": "LU"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"],
+            "opens": "11:30",
+            "closes": "14:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Friday",
+            "opens": "11:30",
+            "closes": "14:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Friday",
+            "opens": "18:30",
+            "closes": "01:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Saturday",
+            "opens": "18:30",
+            "closes": "01:00"
+          }
+        ],
+        "sameAs": [
+          "https://www.instagram.com/elephant_rouge.lu",
+          "https://www.facebook.com/elephantrouge"
+        ],
+        "acceptsReservations": "True"
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
