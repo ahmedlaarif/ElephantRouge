@@ -86,9 +86,13 @@ export function GallerySection({ locale, t }: GallerySectionProps) {
                 <img
                   src={photo.src}
                   alt={photo.alt[locale]}
+                  width={photo.aspect === 'portrait' ? 825 : 1100}
+                  height={photo.aspect === 'portrait' ? 1100 : 825}
                   loading="lazy"
                   decoding="async"
-                  className="w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  className={`w-full object-cover transition-transform duration-500 group-hover:scale-105 ${
+                    photo.aspect === 'portrait' ? 'aspect-[3/4]' : 'aspect-[4/3]'
+                  }`}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-obsidian/10 to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-100" />
 
