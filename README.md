@@ -79,7 +79,15 @@ All business data is centralized in **[`src/data/restaurant.ts`](src/data/restau
 
 ## Deployment & Security
 
-Ready for one-click deployment on **Vercel** (`vercel.json`) or **Netlify** (`netlify.toml`). Both configurations enforce production HTTP security headers:
+### GitHub Pages (Automated via GitHub Actions)
+
+This repository is configured with `base: '/ElephantRouge/'` in `vite.config.ts` and an automated deployment workflow in `.github/workflows/deploy.yml`. Every push to `main` lints, typechecks, builds `dist/`, and deploys to `https://ahmedlaarif.github.io/ElephantRouge/`.
+
+> Ensure **Settings → Pages → Build and deployment → Source** is set to **GitHub Actions** in the GitHub repository settings.
+
+### Vercel / Netlify
+
+Also ready for deployment on **Vercel** (`vercel.json`) or **Netlify** (`netlify.toml`) (update `base: '/'` in `vite.config.ts` if deploying to a root custom domain). Both configurations enforce production HTTP security headers:
 
 - `Content-Security-Policy` (`default-src 'self'`, `script-src 'self'`, `frame-ancestors 'none'`, explicit Google Maps `frame-src` only for the opt-in map embed)
 - `X-Content-Type-Options: nosniff`
