@@ -51,12 +51,12 @@ export function Navbar({ locale, onLocaleChange, t }: NavbarProps) {
     >
       <nav
         aria-label="Primary"
-        className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8"
+        className="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-6 sm:py-3.5 lg:px-8"
       >
         {/* Brand mark */}
         <a
           href="#accueil"
-          className="group flex shrink-0 items-center gap-3 rounded-sm focus-visible:outline-gold"
+          className="group flex min-w-0 items-center gap-2 rounded-sm focus-visible:outline-gold sm:shrink-0 sm:gap-3"
           onClick={() => setMobileOpen(false)}
         >
           <img
@@ -64,13 +64,13 @@ export function Navbar({ locale, onLocaleChange, t }: NavbarProps) {
             alt="Logo Éléphant Rouge"
             width={44}
             height={39}
-            className="h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105 sm:h-10"
+            className="h-7 w-auto shrink-0 object-contain transition-transform duration-300 group-hover:scale-105 sm:h-10"
           />
-          <div className="leading-none">
-            <span className="font-editorial block whitespace-nowrap text-lg font-semibold tracking-[0.06em] text-ivory sm:text-xl">
+          <div className="min-w-0 leading-none">
+            <span className="font-editorial block truncate text-[15px] font-semibold tracking-[0.03em] text-ivory sm:text-xl sm:tracking-[0.06em]">
               ÉLÉPHANT ROUGE
             </span>
-            <span className="mt-0.5 block whitespace-nowrap text-[10px] font-medium tracking-[0.26em] text-gold uppercase">
+            <span className="mt-0.5 block truncate text-[9px] font-medium tracking-[0.2em] text-gold uppercase sm:text-[10px] sm:tracking-[0.26em]">
               Luxembourg
             </span>
           </div>
@@ -91,12 +91,12 @@ export function Navbar({ locale, onLocaleChange, t }: NavbarProps) {
         </ul>
 
         {/* Right controls */}
-        <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
-          {/* FR / EN Switcher */}
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          {/* FR / EN Switcher (sm+ in top bar; inside drawer on narrow phones) */}
           <div
             role="group"
             aria-label={t.nav.languageLabel}
-            className="inline-flex shrink-0 items-center rounded-full border border-gold/30 bg-espresso/80 p-0.5 text-[11px] font-semibold tracking-wider"
+            className="hidden shrink-0 items-center rounded-full border border-gold/30 bg-espresso/80 p-0.5 text-[11px] font-semibold tracking-wider sm:inline-flex"
           >
             <button
               type="button"
@@ -138,7 +138,7 @@ export function Navbar({ locale, onLocaleChange, t }: NavbarProps) {
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-gold/30 text-ivory transition-colors hover:border-gold hover:text-gold xl:hidden"
+            className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-gold/35 text-ivory transition-colors hover:border-gold hover:text-gold sm:h-10 sm:w-10 xl:hidden"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -155,6 +155,42 @@ export function Navbar({ locale, onLocaleChange, t }: NavbarProps) {
           id="mobile-nav-drawer"
           className="border-t border-gold/15 bg-obsidian/98 px-4 pt-4 pb-6 backdrop-blur-lg xl:hidden"
         >
+          {/* Language Switcher inside drawer on narrow phones */}
+          <div className="mb-4 flex items-center justify-between border-b border-gold/15 pb-3.5 sm:hidden">
+            <span className="text-[11px] font-semibold tracking-[0.18em] text-gold uppercase">
+              {t.nav.languageLabel}
+            </span>
+            <div
+              role="group"
+              aria-label={t.nav.languageLabel}
+              className="inline-flex items-center rounded-full border border-gold/30 bg-espresso/90 p-0.5 text-xs font-semibold tracking-wider"
+            >
+              <button
+                type="button"
+                aria-pressed={locale === 'fr'}
+                onClick={() => onLocaleChange('fr')}
+                className={`cursor-pointer rounded-full px-3 py-1 transition-colors ${
+                  locale === 'fr'
+                    ? 'bg-crimson text-white'
+                    : 'text-ivory/75 hover:text-ivory'
+                }`}
+              >
+                FR
+              </button>
+              <button
+                type="button"
+                aria-pressed={locale === 'en'}
+                onClick={() => onLocaleChange('en')}
+                className={`cursor-pointer rounded-full px-3 py-1 transition-colors ${
+                  locale === 'en'
+                    ? 'bg-crimson text-white'
+                    : 'text-ivory/75 hover:text-ivory'
+                }`}
+              >
+                EN
+              </button>
+            </div>
+          </div>
           <ul className="space-y-1">
             {navItems.map((item) => (
               <li key={item.href}>

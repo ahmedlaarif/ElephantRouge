@@ -29,7 +29,7 @@ export function StorySection({ locale, t }: StorySectionProps) {
   ] as const;
 
   return (
-    <section id="cuisine" className="bg-ivory py-20 text-ink sm:py-28">
+    <section id="cuisine" className="overflow-x-clip bg-ivory py-20 text-ink sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Editorial photographic composition */}

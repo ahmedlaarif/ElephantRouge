@@ -11,7 +11,7 @@ export function HeroSection({ t }: HeroSectionProps) {
   return (
     <section
       id="accueil"
-      className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-obsidian pt-24 text-ivory"
+      className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-obsidian pt-16 text-ivory sm:pt-24"
     >
       {/* Full-bleed verified interior visual */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
@@ -26,45 +26,45 @@ export function HeroSection({ t }: HeroSectionProps) {
       </div>
 
       {/* Main editorial centerpiece */}
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-        <div className="max-w-2xl">
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-gold/35 bg-obsidian/70 px-4 py-1.5 backdrop-blur-sm">
-            <QuatrefoilOrnament className="h-4 w-4 text-gold" />
-            <span className="text-[11px] font-semibold tracking-[0.22em] text-gold uppercase">
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center px-4 pt-6 pb-8 sm:px-6 sm:py-14 lg:px-8 lg:py-20">
+        <div className="w-full max-w-2xl">
+          <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-gold/35 bg-obsidian/70 px-3 py-1 backdrop-blur-sm sm:gap-2.5 sm:px-4 sm:py-1.5">
+            <QuatrefoilOrnament className="h-3.5 w-3.5 shrink-0 text-gold sm:h-4 sm:w-4" />
+            <span className="text-[10px] font-semibold tracking-[0.16em] text-gold uppercase sm:text-[11px] sm:tracking-[0.22em]">
               {t.hero.eyebrow}
             </span>
           </div>
 
-          <h1 className="font-editorial mt-6 text-5xl leading-[1.04] font-semibold tracking-tight text-ivory sm:text-6xl lg:text-7xl">
+          <h1 className="font-editorial mt-4 text-[2.25rem] leading-[1.06] font-semibold tracking-tight text-ivory sm:mt-6 sm:text-6xl lg:text-7xl">
             {t.hero.titleLine1}
             <span className="mt-1 block italic text-gold">
               {t.hero.titleLine2}
             </span>
           </h1>
 
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-ivory/85 sm:text-lg">
+          <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-ivory/85 sm:mt-6 sm:text-lg">
             {t.hero.subtitle}
           </p>
 
-          <div className="mt-5 inline-flex items-center gap-2 text-xs font-medium tracking-[0.14em] text-ivory/80 uppercase">
-            <Sparkles className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+          <div className="mt-3.5 inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.14em] text-ivory/80 uppercase sm:mt-5 sm:text-xs">
+            <Sparkles className="h-3.5 w-3.5 shrink-0 text-gold" aria-hidden="true" />
             <span>{t.hero.halalBadge}</span>
           </div>
 
-          <div className="mt-9 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+          <div className="mt-6 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:items-center sm:gap-3.5">
             <a
               href="#carte"
-              className="inline-flex items-center justify-center gap-2.5 rounded-full bg-crimson px-7 py-3.5 text-xs font-semibold tracking-[0.16em] text-white uppercase shadow-xl shadow-crimson/30 transition-all hover:-translate-y-0.5 hover:bg-crimson-deep"
+              className="inline-flex items-center justify-center gap-2.5 rounded-full bg-crimson px-6 py-3 text-xs font-semibold tracking-[0.14em] text-white uppercase shadow-xl shadow-crimson/30 transition-all hover:-translate-y-0.5 hover:bg-crimson-deep sm:px-7 sm:py-3.5 sm:tracking-[0.16em]"
             >
-              <UtensilsCrossed className="h-4 w-4" aria-hidden="true" />
+              <UtensilsCrossed className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{t.hero.ctaMenu}</span>
             </a>
 
             <a
               href={RESTAURANT_INFO.phoneMain.href}
-              className="inline-flex items-center justify-center gap-2.5 rounded-full border border-gold/45 bg-obsidian/65 px-7 py-3.5 text-xs font-semibold tracking-[0.16em] text-ivory uppercase backdrop-blur-sm transition-all hover:border-gold hover:bg-gold/10 hover:text-gold"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-gold/45 bg-obsidian/65 px-5 py-3 text-xs font-semibold tracking-[0.12em] text-ivory uppercase backdrop-blur-sm transition-all hover:border-gold hover:bg-gold/10 hover:text-gold sm:gap-2.5 sm:px-7 sm:py-3.5 sm:tracking-[0.16em]"
             >
-              <Phone className="h-4 w-4 text-gold" aria-hidden="true" />
+              <Phone className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
               <span>
                 {t.hero.ctaReserve} · {RESTAURANT_INFO.phoneMain.display}
               </span>

@@ -25,6 +25,7 @@
     background-color: var(--color-obsidian);
     color: var(--color-ink);
     font-family: var(--font-sans);
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -34,6 +35,7 @@
     background-color: var(--color-ivory);
     color: var(--color-ink);
     overflow-x: hidden;
+    max-width: 100%;
   }
 
   h1,
